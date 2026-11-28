@@ -1,0 +1,67 @@
+{
+  "name": "pncp-mcp",
+  "version": "0.1.0",
+  "description": "Servidor MCP para a API pública do PNCP (Portal Nacional de Contratações Públicas): assistentes de IA consultam licitações abertas, itens, vencedores, arquivos e atas.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "pncp",
+    "licitacoes",
+    "compras-publicas",
+    "governo",
+    "brasil",
+    "claude"
+  ],
+  "license": "MIT",
+  "author": "Wallace Luis",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wallaceluis/pncp-mcp.git"
+  },
+  "homepage": "https://github.com/wallaceluis/pncp-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/wallaceluis/pncp-mcp/issues"
+  },
+  "type": "module",
+  "bin": {
+    "pncp-mcp": "dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:dist": "node scripts/smoke.mjs",
+    "check": "npm run typecheck && npm test && npm run build && npm run test:dist",
+    "prepublishOnly": "npm run check"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "pncp-client": "^0.1.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
